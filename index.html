@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07050e" />
+  <title>Dos cartas para medianoche · 2026 → 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #06040c;
+      --bg-mid: #110920;
+      --bg-glow: #21103a;
+      --purple: #9d7bff;
+      --purple-soft: #c9b6ff;
+      --purple-dim: rgba(157, 123, 255, 0.24);
+      --gold: #e5c278;
+      --gold-bright: #faebc2;
+      --gold-soft: rgba(229, 194, 120, 0.26);
+      --gold-line: rgba(229, 194, 120, 0.42);
+      --silver: #eeebf7;
+      --muted: #a69ec2;
+      --glass: rgba(15, 10, 27, 0.78);
+      --glass-border: rgba(196, 181, 253, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: var(--bg-deep);
+      color: var(--silver);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 88% 52% at 50% 0%, rgba(76, 29, 149, 0.36), transparent 65%),
+        radial-gradient(ellipse 65% 42% at 88% 18%, rgba(124, 58, 237, 0.16), transparent 60%),
+        radial-gradient(ellipse 75% 40% at 50% 100%, rgba(212, 175, 99, 0.08), transparent 65%),
+        linear-gradient(180deg, #06040c 0%, #0d081a 55%, #06040a 100%);
+      transition: background 1.4s ease;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 8%, rgba(229, 194, 120, 0.18), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 20% 80%, rgba(139, 92, 246, 0.22), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 82% 72%, rgba(244, 217, 155, 0.16), transparent 62%);
+      opacity: 0;
+      transition: opacity 1.6s ease;
+    }
+
+    body.is-2027::after {
+      opacity: 1;
+    }
+
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 18px max(28px, env(safe-area-inset-bottom));
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    body.has-preview-bar .app {
+      padding-bottom: 92px;
+    }
+
+    /* Header */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-text {
+      flex: 1;
+    }
+
+    .eyebrow {
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.9;
+      margin-bottom: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    h1 {
+      font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.5rem, 5.2vw, 2.25rem);
+      line-height: 1.18;
+      color: var(--silver);
+      text-shadow: 0 0 28px rgba(157, 123, 255, 0.3);
+      letter-spacing: 0.015em;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 490px;
+    }
+
+    .sound-btn {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(20, 14, 36, 0.7);
+      border: 1px solid var(--glass-border);
+      color: var(--purple-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.92);
+    }
+
+    .sound-btn.active {
+      border-color: var(--gold-line);
+      color: var(--gold-bright);
+      background: rgba(109, 40, 217, 0.28);
+      box-shadow: 0 0 20px rgba(229, 194, 120, 0.25);
+    }
+
+    /* Countdown hero strip */
+    .countdown-panel {
+      position: relative;
+      border-radius: 20px;
+      padding: 18px 18px 15px;
+      background: linear-gradient(155deg, rgba(22, 14, 39, 0.86) 0%, rgba(12, 8, 22, 0.86) 100%);
+      border: 1px solid rgba(229, 194, 120, 0.26);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(250, 235, 194, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      overflow: hidden;
+      transition: border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    .countdown-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 30%, rgba(250, 235, 194, 0.06) 50%, transparent 70%);
+      transform: translateX(-100%);
+      animation: sheen 7s ease-in-out infinite;
+    }
+
+    @keyframes sheen {
+      0%, 55% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    body.is-2027 .countdown-panel {
+      border-color: rgba(229, 194, 120, 0.56);
+      box-shadow: 0 14px 44px rgba(212, 175, 99, 0.18), inset 0 1px 0 rgba(250, 235, 194, 0.25);
+    }
+
+    .cd-label {
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .cd-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(6px, 2.2vw, 16px);
+    }
+
+    .cd-unit {
+      min-width: 58px;
+      padding: 8px 6px 7px;
+      border-radius: 13px;
+      background: rgba(8, 5, 16, 0.65);
+      border: 1px solid rgba(196, 181, 253, 0.16);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.38rem, 5vw, 1.95rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 18px rgba(229, 194, 120, 0.35);
+    }
+
+    .cd-name {
+      display: block;
+      margin-top: 3px;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--purple-soft);
+      opacity: 0.78;
+    }
+
+    .cd-sep {
+      font-family: 'Cinzel', serif;
+      color: rgba(229, 194, 120, 0.5);
+      font-size: 1.25rem;
+      margin-top: -12px;
+    }
+
+    .cd-tz {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: rgba(166, 158, 194, 0.7);
+      letter-spacing: 0.04em;
+    }
+
+    .cd-unlocked-banner {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0 4px;
+    }
+
+    .cd-unlocked-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.18rem, 4.4vw, 1.55rem);
+      color: var(--gold-bright);
+      text-shadow: 0 0 22px rgba(229, 194, 120, 0.55);
+    }
+
+    .cd-unlocked-sub {
+      font-size: 0.84rem;
+      color: var(--purple-soft);
+    }
+
+    body.is-2027 .cd-running {
+      display: none;
+    }
+
+    body.is-2027 .cd-unlocked-banner {
+      display: flex;
+    }
+
+    /* Envelopes grid */
+    .envelopes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin: 4px 0;
+    }
+
+    @media (min-width: 620px) {
+      .envelopes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    .envelope-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      border: 1px solid rgba(196, 181, 253, 0.24);
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 0%, rgba(124, 58, 237, 0.2), transparent 65%),
+        linear-gradient(170deg, rgba(20, 13, 35, 0.9) 0%, rgba(10, 7, 19, 0.92) 100%);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .envelope-card:active {
+      transform: scale(0.985);
+    }
+
+    .envelope-card.env-2026:hover {
+      border-color: rgba(216, 180, 254, 0.52);
+      box-shadow: 0 22px 54px rgba(109, 40, 217, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .envelope-card.env-2027 {
+      border-color: rgba(229, 194, 120, 0.28);
+      background:
+        radial-gradient(ellipse 90% 65% at 50% 0%, rgba(212, 175, 99, 0.14), transparent 65%),
+        linear-gradient(170deg, rgba(19, 13, 31, 0.92) 0%, rgba(9, 6, 16, 0.95) 100%);
+    }
+
+    .envelope-card.env-2027.is-locked {
+      border-color: rgba(229, 194, 120, 0.22);
+    }
+
+    .envelope-card.env-2027.is-unlocked {
+      border-color: rgba(229, 194, 120, 0.62);
+      box-shadow: 0 18px 54px rgba(212, 175, 99, 0.24), inset 0 1px 0 rgba(250, 235, 194, 0.24);
+      background:
+        radial-gradient(ellipse 95% 70% at 50% 0%, rgba(229, 194, 120, 0.26), transparent 66%),
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(124, 58, 237, 0.2), transparent 65%),
+        linear-gradient(170deg, rgba(24, 16, 40, 0.92) 0%, rgba(11, 8, 20, 0.95) 100%);
+    }
+
+    .envelope-card.shake {
+      animation: gentleShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes gentleShake {
+      15%, 85% { transform: translateX(-3px); }
+      30%, 70% { transform: translateX(4px); }
+      45%, 55% { transform: translateX(-2px); }
+    }
+
+    /* Decorative envelope flap art */
+    .env-art {
+      position: relative;
+      height: 126px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .env-flap-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .env-2026 .flap-stroke {
+      stroke: rgba(201, 182, 255, 0.26);
+    }
+
+    .env-2027 .flap-stroke {
+      stroke: rgba(229, 194, 120, 0.3);
+    }
+
+    .env-2027.is-unlocked .flap-stroke {
+      stroke: rgba(250, 235, 194, 0.56);
+    }
+
+    /* Wax seal medallion */
+    .wax-seal-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .seal-ring {
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 1px dashed rgba(229, 194, 120, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .env-2027.is-locked .seal-ring {
+      opacity: 1;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .wax-seal {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+
+    .env-2026 .wax-seal {
+      background: radial-gradient(circle at 32% 30%, #7c3aed 0%, #3b1c71 58%, #211042 100%);
+      border: 1.5px solid rgba(236, 234, 246, 0.42);
+      color: #f4eeff;
+      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.22);
+    }
+
+    .env-2027 .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #5b4322 0%, #2a1d11 60%, #170f0b 100%);
+      border: 1.5px solid rgba(229, 194, 120, 0.55);
+      color: var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(250, 235, 194, 0.16);
+    }
+
+    .env-2027.is-unlocked .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #faebc2 0%, #cfa454 55%, #7d5721 100%);
+      border-color: rgba(255, 249, 230, 0.9);
+      color: #211408;
+      box-shadow: 0 0 32px rgba(229, 194, 120, 0.62), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+      animation: sealGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes sealGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(229, 194, 120, 0.48), inset 0 2px 6px rgba(255, 255, 255, 0.5); }
+      50% { transform: scale(1.06); box-shadow: 0 0 38px rgba(250, 235, 194, 0.78), inset 0 2px 6px rgba(255, 255, 255, 0.65); }
+    }
+
+    .env-2027.breaking .wax-seal {
+      animation: sealBreak 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sealBreak {
+      0% { transform: scale(1); filter: brightness(1); }
+      35% { transform: scale(1.24) rotate(-6deg); filter: brightness(1.7); box-shadow: 0 0 55px rgba(250, 235, 194, 0.95); }
+      100% { transform: scale(1.04) rotate(0deg); filter: brightness(1.1); }
+    }
+
+    .seal-flash {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .env-2027.breaking .seal-flash {
+      animation: shockwave 0.85s ease-out forwards;
+    }
+
+    @keyframes shockwave {
+      0% { transform: scale(0.9); opacity: 0.95; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+
+    .env-body {
+      padding: 6px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .env-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      background: rgba(124, 58, 237, 0.14);
+      color: var(--purple-soft);
+    }
+
+    .env-2027 .env-badge {
+      border-color: rgba(229, 194, 120, 0.3);
+      background: rgba(212, 175, 99, 0.1);
+      color: var(--gold);
+    }
+
+    .env-2027.is-unlocked .env-badge {
+      border-color: rgba(250, 235, 194, 0.52);
+      background: rgba(229, 194, 120, 0.2);
+      color: var(--gold-bright);
+    }
+
+    .env-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 400;
+      color: var(--silver);
+      margin-top: 2px;
+    }
+
+    .env-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.4;
+      color: var(--muted);
+      max-width: 260px;
+      min-height: 2.8em;
+    }
+
+    .env-cta {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(216, 180, 254, 0.45);
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #4c1d95 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.36);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+    }
+
+    .env-2027.is-locked .pill-btn {
+      background: rgba(229, 194, 120, 0.08);
+      border-color: rgba(229, 194, 120, 0.34);
+      color: var(--gold);
+      box-shadow: none;
+    }
+
+    .env-2027.is-unlocked .pill-btn {
+      background: linear-gradient(135deg, #d4af63 0%, #f3d79b 50%, #a97c34 100%);
+      border-color: rgba(255, 248, 224, 0.85);
+      color: #1f1407;
+      box-shadow: 0 8px 28px rgba(229, 194, 120, 0.44);
+    }
+
+    /* Status toast card */
+    .status-card {
+      background: rgba(15, 10, 27, 0.76);
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      border-radius: 16px;
+      padding: 13px 18px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .status-card.highlight {
+      border-color: rgba(229, 194, 120, 0.5);
+      box-shadow: 0 0 26px rgba(229, 194, 120, 0.16);
+    }
+
+    .status-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.4;
+      color: #e4ddf5;
+      transition: opacity 0.22s ease;
+    }
+
+    .status-text.fade {
+      opacity: 0;
+    }
+
+
+    .letter-body strong {
+      font-weight: 600;
+      color: #f8f4ff;
+      text-shadow: 0 0 14px rgba(201, 182, 255, 0.25);
+    }
+
+    .sheet-2027 .letter-body strong {
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px rgba(229, 194, 120, 0.34);
+    }
+
+    /* Compact persistent YouTube music card */
+    .music-card {
+      background: linear-gradient(155deg, rgba(20, 13, 35, 0.84) 0%, rgba(11, 7, 20, 0.88) 100%);
+      border: 1px solid rgba(229, 194, 120, 0.24);
+      border-radius: 18px;
+      padding: 13px 14px 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(250, 235, 194, 0.08);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .music-card.focus-pulse {
+      border-color: rgba(250, 235, 194, 0.78);
+      box-shadow: 0 0 34px rgba(229, 194, 120, 0.32), inset 0 1px 0 rgba(250, 235, 194, 0.2);
+    }
+
+    .music-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .music-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .music-disc {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #f3d79b 0%, #8f6426 60%, #2a1d11 100%);
+      border: 1px solid rgba(250, 235, 194, 0.55);
+      display: grid;
+      place-items: center;
+      color: #1f1407;
+      box-shadow: 0 0 14px rgba(229, 194, 120, 0.24);
+    }
+
+    .music-text {
+      min-width: 0;
+    }
+
+    .music-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.88rem;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .music-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .sfx-chip {
+      appearance: none;
+      border: 1px solid rgba(196, 181, 253, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--purple-soft);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .sfx-chip.active {
+      border-color: rgba(250, 235, 194, 0.62);
+      background: rgba(229, 194, 120, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 162px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      background: #08050f;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .music-foot {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.71rem;
+      color: rgba(166, 158, 194, 0.76);
+    }
+
+    .music-ext-link {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      text-decoration-color: rgba(229, 194, 120, 0.42);
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+
+    .music-ext-link:hover {
+      color: #fff6dc;
+    }
+
+    @media (min-width: 620px) {
+      .yt-frame-wrap {
+        height: 186px;
+      }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(166, 158, 194, 0.62);
+      letter-spacing: 0.08em;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(4, 2, 10, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-sheet {
+      width: 100%;
+      max-width: 500px;
+      max-height: 87svh;
+      overflow-y: auto;
+      border-radius: 24px;
+      padding: 26px 24px 24px;
+      position: relative;
+      transform: translateY(22px) scale(0.96);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .letter-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-2026 {
+      background:
+        radial-gradient(ellipse at top right, rgba(124, 58, 237, 0.22), transparent 55%),
+        linear-gradient(165deg, #150e26 0%, #0b0714 100%);
+      border: 1px solid rgba(196, 181, 253, 0.34);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.82), 0 0 42px rgba(124, 58, 237, 0.2);
+    }
+
+    .sheet-2027 {
+      background:
+        radial-gradient(ellipse at top left, rgba(229, 194, 120, 0.22), transparent 55%),
+        radial-gradient(ellipse at bottom right, rgba(124, 58, 237, 0.18), transparent 55%),
+        linear-gradient(165deg, #171022 0%, #0c0713 100%);
+      border: 1px solid rgba(229, 194, 120, 0.48);
+      box-shadow: 0 24px 82px rgba(0, 0, 0, 0.84), 0 0 48px rgba(212, 175, 99, 0.2);
+    }
+
+    .letter-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      background: rgba(14, 9, 25, 0.88);
+      color: var(--purple-soft);
+      font-size: 18px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .sheet-2027 .letter-close {
+      border-color: rgba(229, 194, 120, 0.38);
+      color: var(--gold-bright);
+    }
+
+    .letter-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--purple-soft);
+      margin-bottom: 8px;
+    }
+
+    .sheet-2027 .letter-eyebrow {
+      color: var(--gold);
+    }
+
+    .letter-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.28rem, 4.6vw, 1.52rem);
+      font-weight: 400;
+      color: var(--silver);
+      margin-bottom: 16px;
+      padding-right: 36px;
+      line-height: 1.25;
+    }
+
+    .sheet-2027 .letter-title {
+      color: var(--gold-bright);
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.65;
+      color: #eae5f8;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .memory-callout {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px dashed rgba(201, 182, 255, 0.38);
+      background: rgba(124, 58, 237, 0.09);
+      font-style: italic;
+      color: #d9ccf7;
+      font-size: 1.06rem;
+      line-height: 1.52;
+    }
+
+    .memory-callout strong {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple-soft);
+      margin-bottom: 5px;
+    }
+
+    .letter-divider {
+      height: 1px;
+      margin: 20px 0 13px;
+      background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.45), transparent);
+    }
+
+    .sheet-2027 .letter-divider {
+      background: linear-gradient(90deg, transparent, rgba(229, 194, 120, 0.56), transparent);
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--purple-soft);
+    }
+
+    .sheet-2027 .letter-sign {
+      color: var(--gold-bright);
+    }
+
+    /* Interactive Bridge Capsule */
+    .capsule-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(8, 5, 16, 0.58);
+      border: 1px solid rgba(229, 194, 120, 0.28);
+    }
+
+    .capsule-title {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .capsule-sub {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .plan-chip {
+      appearance: none;
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: #dcd4f0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .plan-chip:active {
+      transform: scale(0.95);
+    }
+
+    .plan-chip.selected {
+      border-color: rgba(250, 235, 194, 0.78);
+      background: rgba(229, 194, 120, 0.2);
+      color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(229, 194, 120, 0.22);
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid rgba(196, 181, 253, 0.24);
+      background: rgba(15, 10, 26, 0.82);
+      color: var(--silver);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .wish-textarea:focus {
+      border-color: rgba(229, 194, 120, 0.56);
+    }
+
+    .wish-textarea::placeholder {
+      color: rgba(166, 158, 194, 0.62);
+    }
+
+    .capsule-row {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .char-count {
+      font-size: 0.72rem;
+      color: rgba(166, 158, 194, 0.7);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .saved-badge {
+      margin-top: 9px;
+      font-size: 0.78rem;
+      color: var(--gold-bright);
+      min-height: 1.1em;
+    }
+
+    /* Revealed capsule inside 2027 letter */
+    .reveal-capsule {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(229, 194, 120, 0.08);
+      border: 1px solid rgba(229, 194, 120, 0.36);
+    }
+
+    .reveal-wish-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.5;
+      color: var(--gold-bright);
+      margin-top: 8px;
+      padding-left: 11px;
+      border-left: 2px solid rgba(229, 194, 120, 0.58);
+    }
+
+    .reveal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .reveal-tag {
+      font-size: 0.75rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 235, 194, 0.45);
+      background: rgba(229, 194, 120, 0.14);
+      color: var(--gold-bright);
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid rgba(216, 180, 254, 0.52);
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #4c1d95 100%);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.36);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-gold {
+      appearance: none;
+      border: 1px solid rgba(255, 248, 224, 0.82);
+      background: linear-gradient(135deg, #d4af63 0%, #f3d79b 50%, #a97c34 100%);
+      color: #1f1407;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(229, 194, 120, 0.36);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      background: transparent;
+      color: var(--purple-soft);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(196, 181, 253, 0.1);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Full-screen final 10-second overlay */
+    .countdown-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 50%, rgba(36, 18, 62, 0.94), rgba(5, 3, 10, 0.98));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .countdown-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .big-ring {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 194, 120, 0.42);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 60px rgba(229, 194, 120, 0.22), inset 0 0 36px rgba(124, 58, 237, 0.24);
+    }
+
+    .big-ring::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(250, 235, 194, 0.34);
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .big-num {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 4.8rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      text-shadow: 0 0 38px rgba(229, 194, 120, 0.72);
+      animation: numPop 0.9s ease;
+    }
+
+    .big-num.celebrate {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      padding: 0 12px;
+    }
+
+    @keyframes numPop {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      35% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .overlay-caption {
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--purple-soft);
+      max-width: 320px;
+      line-height: 1.5;
+    }
+
+    /* Discreet preview/test toolbar */
+    .preview-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: rgba(14, 9, 25, 0.92);
+      border: 1px solid rgba(229, 194, 120, 0.36);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: calc(100vw - 20px);
+      overflow-x: auto;
+    }
+
+    .preview-tag {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 0 6px 0 8px;
+      white-space: nowrap;
+    }
+
+    .pv-btn {
+      appearance: none;
+      border: 1px solid rgba(196, 181, 253, 0.26);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--silver);
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pv-btn:hover {
+      border-color: rgba(229, 194, 120, 0.52);
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 420px) {
+      .app { padding: 16px 14px max(24px, env(safe-area-inset-bottom)); gap: 16px; }
+      .letter-sheet { padding: 22px 18px 20px; }
+      .cd-unit { min-width: 50px; padding: 7px 4px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <header class="top-bar">
+        <div class="header-text">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Fin de año · 2026 → 2027</p>
+          <h1>Dos cartas para medianoche</h1>
+          <p class="subtitle">Una para cerrar todo lo bonito de este año. La otra se abre en el segundo 1 del 2027.</p>
+        </div>
+        <button id="sound-toggle" class="sound-btn" type="button" aria-label="Ir al reproductor de música" title="Música · golden hour">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </button>
+      </header>
+
+      <section class="countdown-panel" aria-live="polite">
+        <div class="cd-running">
+          <p class="cd-label">Falta para abrir la segunda carta</p>
+          <div class="cd-grid">
+            <div class="cd-unit"><span id="cd-days" class="cd-num">00</span><span class="cd-name">Días</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span id="cd-hours" class="cd-num">00</span><span class="cd-name">Horas</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span id="cd-mins" class="cd-num">00</span><span class="cd-name">Min</span></div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit"><span id="cd-secs" class="cd-num">00</span><span class="cd-name">Seg</span></div>
+          </div>
+          <p class="cd-tz">1 de enero de 2027 · 00:00:01 (Hora del Centro de México)</p>
+        </div>
+
+        <div class="cd-unlocked-banner">
+          <p class="cd-unlocked-title">✦ ¡Feliz 2027! ✦</p>
+          <p class="cd-unlocked-sub">El reloj cruzó medianoche. Ya puedes romper el sello de tu segunda carta.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="envelopes-grid" aria-label="Cartas de fin de año">
+      <!-- Carta I: 2026 -->
+      <article id="card-2026" class="envelope-card env-2026" role="button" tabindex="0" aria-label="Abrir Carta I de 2026">
+        <div class="env-art" aria-hidden="true">
+          <svg class="env-flap-svg" viewBox="0 0 360 126" preserveAspectRatio="none">
+            <path class="flap-stroke" fill="rgba(167, 139, 250, 0.05)" stroke-width="1.2" d="M0 0 L180 86 L360 0" />
+            <line class="flap-stroke" stroke-width="0.9" stroke-dasharray="3 5" x1="0" y1="125" x2="360" y2="125" />
+          </svg>
+          <div class="wax-seal-wrap">
+            <div class="wax-seal">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="env-body">
+          <span id="badge-2026" class="env-badge">Carta I · 2026</span>
+          <h2 class="env-title">Antes de las 12</h2>
+          <p class="env-desc">Lo que nos dejó este año y una cápsula para guardar tu deseo hacia el 2027.</p>
+          <div class="env-cta">
+            <span id="cta-2026" class="pill-btn">Abrir carta ✦</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Carta II: 2027 -->
+      <article id="card-2027" class="envelope-card env-2027 is-locked" role="button" tabindex="0" aria-label="Carta II de 2027">
+        <div class="env-art" aria-hidden="true">
+          <svg class="env-flap-svg" viewBox="0 0 360 126" preserveAspectRatio="none">
+            <path class="flap-stroke" fill="rgba(229, 194, 120, 0.04)" stroke-width="1.2" d="M0 0 L180 86 L360 0" />
+            <line class="flap-stroke" stroke-width="0.9" stroke-dasharray="3 5" x1="0" y1="125" x2="360" y2="125" />
+          </svg>
+          <div class="wax-seal-wrap">
+            <span class="seal-ring"></span>
+            <span class="seal-flash"></span>
+            <div class="wax-seal">
+              <svg id="seal-icon-lock" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <svg id="seal-icon-star" class="hidden" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="env-body">
+          <span id="badge-2027" class="env-badge">Sellada · 2027</span>
+          <h2 class="env-title">Segundo 1 del 2027</h2>
+          <p id="desc-2027" class="env-desc">Se abrirá justo cuando el reloj marque las 00:00:01 del nuevo año.</p>
+          <div class="env-cta">
+            <span id="cta-2027" class="pill-btn">Aún falta un poco</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="music-card" class="music-card" aria-label="Música de fondo: golden hour (Piano Instrumental)">
+      <div class="music-head">
+        <div class="music-meta">
+          <div class="music-disc" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="music-text">
+            <p class="music-title">golden hour (Piano Instrumental)</p>
+            <p class="music-sub">Chilled Pig · Toca ▶ para escuchar mientras lees (en bucle)</p>
+          </div>
+        </div>
+        <button id="sfx-toggle" class="sfx-chip" type="button" aria-pressed="false" title="Campanitas suaves al abrir cartas y en medianoche">
+          <span aria-hidden="true">✦</span> <span id="sfx-label">Destellos: off</span>
+        </button>
+      </div>
+      <div class="yt-frame-wrap">
+        <iframe
+          id="yt-player"
+          src="https://www.youtube.com/embed/ZkUQcn1DU5I?rel=0&amp;modestbranding=1&amp;loop=1&amp;playlist=ZkUQcn1DU5I&amp;playsinline=1"
+          title="golden hour (Piano Instrumental) - Chilled Pig"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+      <div class="music-foot">
+        <span>Seguirá sonando mientras abres las cartas y escribes tu cápsula.</span>
+        <a id="yt-ext-link" class="music-ext-link" href="https://www.youtube.com/watch?v=ZkUQcn1DU5I" target="_blank" rel="noopener noreferrer">Abrir en YouTube ↗</a>
+      </div>
+    </section>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div id="status-card" class="status-card" aria-live="polite">
+        <p id="status-text" class="status-text">Empieza por la Carta I antes de que acabe el año y guarda algo para abrirlo en 2027.</p>
+      </div>
+      <p class="footer-note">Hecho con amor para ti · 2026 → 2027</p>
+    </div>
+  </main>
+
+  <!-- Modal Carta I: 2026 -->
+  <div id="modal-2026" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-2026">
+    <article class="letter-sheet sheet-2026">
+      <button id="close-2026" class="letter-close" type="button" aria-label="Cerrar carta 2026">&times;</button>
+      <p class="letter-eyebrow">Antes de que termine el 2026</p>
+      <h2 id="title-2026" class="letter-title">Lo que nos dejó este año</h2>
+      <div id="body-2026" class="letter-body"></div>
+      <div class="letter-divider"></div>
+      <p id="sign-2026" class="letter-sign"></p>
+
+      <!-- Puente interactivo: Cápsula hacia el 2027 -->
+      <section class="capsule-box" aria-label="Cápsula hacia el 2027">
+        <p class="capsule-title">✦ Cápsula hacia el 2027</p>
+        <p class="capsule-sub">Elige hasta 3 planes que quieras estrenar conmigo y deja un deseo opcional. Aparecerá guardado dentro de tu carta de 2027.</p>
+        <div id="plans-chips" class="chips-grid"></div>
+        <textarea id="wish-input" class="wish-textarea" maxlength="220" placeholder="Escribe un deseo o promesa para nuestro 2027… (opcional)"></textarea>
+        <div class="capsule-row">
+          <span id="wish-counter" class="char-count">0 / 220</span>
+          <button id="save-capsule-btn" class="btn-gold" type="button" style="padding:8px 16px; font-size:0.78rem;">Guardar en la cápsula ✦</button>
+        </div>
+        <p id="saved-badge" class="saved-badge" aria-live="polite"></p>
+      </section>
+
+      <div class="modal-actions">
+        <button id="close-2026-bottom" class="btn-ghost" type="button">Guardar y esperar las 12</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Modal Carta II: 2027 -->
+  <div id="modal-2027" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="title-2027">
+    <article class="letter-sheet sheet-2027">
+      <button id="close-2027" class="letter-close" type="button" aria-label="Cerrar carta 2027">&times;</button>
+      <p class="letter-eyebrow">Segundo 1 del 2027</p>
+      <h2 id="title-2027" class="letter-title">Bienvenido, 2027</h2>
+      <div id="body-2027" class="letter-body"></div>
+      <div class="letter-divider"></div>
+      <p id="sign-2027" class="letter-sign"></p>
+
+      <!-- Cápsula revelada -->
+      <section id="reveal-capsule" class="reveal-capsule hidden" aria-label="Tu cápsula guardada en 2026">
+        <p class="capsule-title">✦ Tu cápsula de 2026</p>
+        <p id="reveal-intro" class="capsule-sub" style="margin-bottom:4px;">Esto fue lo que guardaste antes de medianoche:</p>
+        <div id="reveal-tags" class="reveal-tags hidden"></div>
+        <p id="reveal-wish" class="reveal-wish-quote hidden"></p>
+      </section>
+
+      <div class="modal-actions">
+        <button id="firework-btn" class="btn-primary" type="button">Lanzar otro destello ✨</button>
+        <button id="close-2027-bottom" class="btn-ghost" type="button">Seguir viendo el cielo</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Overlay cuenta regresiva final (últimos 10 s) -->
+  <div id="countdown-overlay" class="countdown-overlay" aria-live="assertive">
+    <div class="big-ring">
+      <span id="big-num" class="big-num">10</span>
+    </div>
+    <p id="overlay-caption" class="overlay-caption">Cuenta regresiva para tu segunda carta</p>
+  </div>
+
+  <!-- Barra discreta de prueba (oculta en producción; visible solo con ?preview=2027) -->
+  <div id="preview-bar" class="preview-bar hidden" role="region" aria-label="Controles de vista previa">
+    <span class="preview-tag">Vista previa</span>
+    <button id="pv-10s" class="pv-btn" type="button">Probar 10 s</button>
+    <button id="pv-lock" class="pv-btn" type="button">Ver bloqueada</button>
+    <button id="pv-unlock" class="pv-btn" type="button">Ver 2027</button>
+    <button id="pv-reset" class="pv-btn" type="button">Reiniciar</button>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN — Textos finales, fecha objetivo, planes y pista de YouTube
+    // =========================================================================
+    const CONFIG = {
+      // 1 de enero de 2027 a las 00:00:01 hora del Centro de México (CST, UTC-6)
+      targetIso: "2027-01-01T00:00:01-06:00",
+      // false para la versión pública en GitHub Pages
+      // (puedes probarla cuando quieras abriendo ?preview=2027 al final de la liga)
+      designPreviewBar: false,
+      youtubeId: "ZkUQcn1DU5I",
+      youtubeUrl: "https://www.youtube.com/watch?v=ZkUQcn1DU5I",
+      plans: [
+        "Cena",
+        "Escapada juntos",
+        "Más fotos y videos juntos",
+        "Planear salir juntos",
+        "Cita de pelis"
+      ],
+      letter2026: [
+        "Antes de que el reloj nos dé los últimos segundos del año, quería hacerte esto. De todo lo que pasó en 2026 —<strong>y sin dudarlo un segundo</strong>—, lo mejor que me dejó fueron estos meses contigo.",
+        "Gracias, gracias por llegar cuando el momento o el tiempo lo decidió, por tu paciencia ante este pequeño/gran desastre, por cada risa, por tus mensajes, por tus llamadas y por hacer que hasta un día normal se sintiera más bonito. No sé cómo sea tu sentir al despedir este año, pero yo lo cierro en paz y con una sonrisa porque lo termino a tu lado.",
+        "Antes de que den las doce, hice esto para que también sea algo tuyo: abajo me gustaría que coloques algo que quieras vivir conmigo en el próximo año."
+      ],
+      anecdoteText: "Ese 30 de mayo, cuando reiniciamos nuestra comunicación, es algo que llevaré junto conmigo hasta el final de los tiempos: diste el primer paso y me hiciste saber que tú también pensabas en mí; así, sin dudarlo, pude enviarte ese mensaje. Y créeme que me sigue dando risa la forma en que te pedí que fueras mi novia, más que nada por los nervios… tú y yo sentados en el piso al pie de tu puerta.",
+      signature2026: "Con amor, Sergio",
+      letter2027: [
+        "Feliz 2027, amor de mi alma. Oficialmente acabamos de estrenar un año nuevo para seguir siendo nosotros.",
+        "La primera carta era para agradecer lo que vivimos; esta es para todo lo que apenas empieza para nosotros. Me da muchísima ilusión lo que nos falta: más salidas juntos, comida rica, fotos y videos, viajes y esos planes que hoy todavía son idea. Y también los días complicados, porque sé que si seguimos siendo un equipo vamos a poder con lo que se atraviese: cualquier discusión o malentendido.",
+        "No te prometo que todo va a ser perfecto, pero sí seguir eligiéndote, cuidándote y encontrando formas de aún conquistarte. Aquí sigo, eligiéndote desde el primer segundo de este nuevo año.",
+        "Feliz año nuevo, mi amor; te deseo y nos deseo lo mejor. Recuérdalo siempre: <strong>te amé, te amo y te amaré hasta el final de los tiempos</strong>."
+      ],
+      signature2027: "Siempre tuyo, Sergio"
+    };
+
+    const STORAGE_KEY = "dos_cartas_2027_v1";
+    const params = new URLSearchParams(window.location.search);
+    const previewFromUrl = params.get("preview") === "2027";
+    const showPreviewBar = CONFIG.designPreviewBar || previewFromUrl;
+
+    // =========================================================================
+    // ESTADO + ALMACENAMIENTO SEGURO
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { plans: [], wish: "", read2026: false, broke2027: false };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let state = loadState();
+    let mode = previewFromUrl ? "forced-unlock" : "real"; // "real" | "forced-lock" | "forced-unlock" | "test-10s"
+    let syntheticTargetMs = 0;
+    let isUnlocked = false;
+    let hasPlayedMidnight = false;
+    let lastBigNum = null;
+    let hintIndex = 0;
+
+    // =========================================================================
+    // AUDIO AMBIENTAL (Web Audio API sin archivos externos)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playChime(freq, duration = 1.2, gainPeak = 0.055, delaySec = 0) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const start = audioCtx.currentTime + delaySec;
+      const osc = audioCtx.createOscillator();
+      const over = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const overGain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, start);
+      over.type = "triangle";
+      over.frequency.setValueAtTime(freq * 2, start);
+      overGain.gain.setValueAtTime(0.16, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      over.connect(overGain);
+      overGain.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(start);
+      over.start(start);
+      osc.stop(start + duration + 0.05);
+      over.stop(start + duration + 0.05);
+    }
+
+    function playChord(notes, step = 0.09, duration = 2.0, peak = 0.042) {
+      notes.forEach((f, i) => playChime(f, duration, peak, i * step));
+    }
+
+    const soundBtn = document.getElementById("sound-toggle");
+    const sfxToggle = document.getElementById("sfx-toggle");
+    const sfxLabel = document.getElementById("sfx-label");
+    const musicCardEl = document.getElementById("music-card");
+
+    soundBtn.addEventListener("click", () => {
+      if (musicCardEl) {
+        musicCardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        musicCardEl.classList.remove("focus-pulse");
+        void musicCardEl.offsetWidth;
+        musicCardEl.classList.add("focus-pulse");
+        soundBtn.classList.add("active");
+        setTimeout(() => {
+          musicCardEl.classList.remove("focus-pulse");
+          soundBtn.classList.remove("active");
+        }, 1600);
+      }
+      setStatus("♫ Toca ▶ en el reproductor de golden hour para escucharla mientras lees.", true);
+    });
+
+    if (sfxToggle) {
+      sfxToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        sfxToggle.classList.toggle("active", soundEnabled);
+        sfxToggle.setAttribute("aria-pressed", String(soundEnabled));
+        sfxLabel.textContent = soundEnabled ? "Destellos: on" : "Destellos: off";
+        if (soundEnabled) {
+          ensureAudio();
+          playChord([392.0, 493.88, 587.33], 0.08, 1.3, 0.036);
+        }
+      });
+    }
+
+    // =========================================================================
+    // CANVAS: ESTRELLAS, POLVO CHAMPÁN Y DESTELLOS DE MEDIANOCHE
+    // =========================================================================
+    const canvas = document.getElementById("sky-canvas");
+    const ctx = canvas.getContext("2d");
+    let bgStars = [];
+    let motes = [];
+    let particles = [];
+
+    function resizeSky() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starCount = Math.min(115, Math.floor((window.innerWidth * window.innerHeight) / 6800));
+      bgStars = Array.from({ length: starCount }, () => {
+        const roll = Math.random();
+        const hue = roll > 0.72 ? "243,215,155" : roll > 0.4 ? "209,190,255" : "245,243,255";
+        return {
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.4 + 0.35,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.02 + 0.006,
+          hue
+        };
+      });
+
+      motes = Array.from({ length: 30 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.9 + 0.7,
+        vy: -(Math.random() * 0.36 + 0.14),
+        vx: (Math.random() - 0.5) * 0.24,
+        a: Math.random() * 0.42 + 0.14,
+        gold: Math.random() > 0.35
+      }));
+    }
+
+    function spawnFirework(cx, cy) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const x = cx !== undefined ? cx : w * (0.18 + Math.random() * 0.64);
+      const y = cy !== undefined ? cy : h * (0.16 + Math.random() * 0.38);
+      const palettes = [
+        ["250,235,194", "229,194,120", "255,255,255"],
+        ["216,196,255", "167,139,250", "250,235,194"],
+        ["255,245,214", "201,182,255", "229,194,120"]
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = 1.6 + Math.random() * 3.1;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.011 + Math.random() * 0.01,
+          size: 1.5 + Math.random() * 1.8,
+          color: pal[i % pal.length]
+        });
+      }
+    }
+
+    function launchSalvo() {
+      spawnFirework(window.innerWidth * 0.5, window.innerHeight * 0.3);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.25, window.innerHeight * 0.24), 320);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.76, window.innerHeight * 0.26), 620);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.42, window.innerHeight * 0.18), 980);
+      setTimeout(() => spawnFirework(window.innerWidth * 0.64, window.innerHeight * 0.35), 1350);
+    }
+
+    function drawSky() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const s of bgStars) {
+        s.phase += s.speed;
+        const alpha = 0.28 + Math.sin(s.phase) * 0.34 + 0.2;
+        ctx.fillStyle = `rgba(${s.hue},${Math.max(0.08, Math.min(0.95, alpha))})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const m of motes) {
+        m.y += isUnlocked ? m.vy * 1.4 : m.vy;
+        m.x += m.vx;
+        if (m.y < -6) { m.y = h + 6; m.x = Math.random() * w; }
+        if (m.x < -6) m.x = w + 6;
+        if (m.x > w + 6) m.x = -6;
+        const col = m.gold ? "243,215,155" : "216,196,255";
+        ctx.fillStyle = `rgba(${col},${isUnlocked ? Math.min(0.85, m.a * 1.3) : m.a})`;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.038;
+        p.life -= p.decay;
+        if (p.life <= 0) { particles.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(${p.color},${p.life})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawSky);
+    }
+
+    resizeSky();
+    window.addEventListener("resize", resizeSky);
+    drawSky();
+
+    // =========================================================================
+    // REFERENCIAS DEL DOM + RENDER DE CARTAS Y CÁPSULA
+    // =========================================================================
+    const cdDays = document.getElementById("cd-days");
+    const cdHours = document.getElementById("cd-hours");
+    const cdMins = document.getElementById("cd-mins");
+    const cdSecs = document.getElementById("cd-secs");
+    const card2026 = document.getElementById("card-2026");
+    const card2027 = document.getElementById("card-2027");
+    const badge2026 = document.getElementById("badge-2026");
+    const cta2026 = document.getElementById("cta-2026");
+    const badge2027 = document.getElementById("badge-2027");
+    const desc2027 = document.getElementById("desc-2027");
+    const cta2027 = document.getElementById("cta-2027");
+    const lockIcon = document.getElementById("seal-icon-lock");
+    const starIcon = document.getElementById("seal-icon-star");
+    const statusCard = document.getElementById("status-card");
+    const statusText = document.getElementById("status-text");
+    const modal2026 = document.getElementById("modal-2026");
+    const modal2027 = document.getElementById("modal-2027");
+    const body2026 = document.getElementById("body-2026");
+    const body2027 = document.getElementById("body-2027");
+    const plansChips = document.getElementById("plans-chips");
+    const wishInput = document.getElementById("wish-input");
+    const wishCounter = document.getElementById("wish-counter");
+    const savedBadge = document.getElementById("saved-badge");
+    const revealCapsule = document.getElementById("reveal-capsule");
+    const revealTags = document.getElementById("reveal-tags");
+    const revealWish = document.getElementById("reveal-wish");
+    const revealIntro = document.getElementById("reveal-intro");
+    const overlay = document.getElementById("countdown-overlay");
+    const bigNum = document.getElementById("big-num");
+    const overlayCaption = document.getElementById("overlay-caption");
+
+    // Renderizado seguro que solo admite <strong>...</strong> para las negritas
+    function appendRichParagraph(container, rawText) {
+      const p = document.createElement("p");
+      const parts = rawText.split(/(<strong>[\s\S]*?<\/strong>)/g);
+      parts.forEach(part => {
+        if (part.startsWith("<strong>") && part.endsWith("</strong>")) {
+          const strong = document.createElement("strong");
+          strong.textContent = part.slice(8, -9);
+          p.appendChild(strong);
+        } else if (part) {
+          p.appendChild(document.createTextNode(part));
+        }
+      });
+      container.appendChild(p);
+    }
+
+    // Populate Carta I (Recuerdo de 2026 va justo después del primer párrafo)
+    CONFIG.letter2026.forEach((txt, idx) => {
+      appendRichParagraph(body2026, txt);
+      if (idx === 0 && CONFIG.anecdoteText) {
+        const box = document.createElement("div");
+        box.className = "memory-callout";
+        const label = document.createElement("strong");
+        label.textContent = "✦ Recuerdo de 2026";
+        box.appendChild(label);
+        box.appendChild(document.createTextNode(CONFIG.anecdoteText));
+        body2026.appendChild(box);
+      }
+    });
+    document.getElementById("sign-2026").textContent = CONFIG.signature2026;
+
+    // Populate Carta II
+    CONFIG.letter2027.forEach(txt => {
+      appendRichParagraph(body2027, txt);
+    });
+    document.getElementById("sign-2027").textContent = CONFIG.signature2027;
+
+    const ytExtLink = document.getElementById("yt-ext-link");
+    const ytPlayer = document.getElementById("yt-player");
+    if (ytExtLink && CONFIG.youtubeUrl) ytExtLink.href = CONFIG.youtubeUrl;
+    if (ytPlayer && CONFIG.youtubeId) {
+      ytPlayer.src = `https://www.youtube.com/embed/${CONFIG.youtubeId}?rel=0&modestbranding=1&loop=1&playlist=${CONFIG.youtubeId}&playsinline=1`;
+    }
+
+    // Build plan chips
+    CONFIG.plans.forEach(plan => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "plan-chip";
+      btn.textContent = plan;
+      if (state.plans.includes(plan)) btn.classList.add("selected");
+      btn.addEventListener("click", () => {
+        const i = state.plans.indexOf(plan);
+        if (i >= 0) {
+          state.plans.splice(i, 1);
+          btn.classList.remove("selected");
+        } else if (state.plans.length < 3) {
+          state.plans.push(plan);
+          btn.classList.add("selected");
+          playChime(587.33, 0.35, 0.03);
+        } else {
+          savedBadge.textContent = "Puedes elegir hasta 3 planes; quita uno para cambiarlo.";
+          return;
+        }
+        saveState();
+        savedBadge.textContent = state.plans.length
+          ? `✦ Guardado (${state.plans.length}/3): aparecerá en tu carta de 2027.`
+          : "";
+      });
+      plansChips.appendChild(btn);
+    });
+
+    wishInput.value = state.wish || "";
+    wishCounter.textContent = `${wishInput.value.length} / 220`;
+    wishInput.addEventListener("input", () => {
+      wishCounter.textContent = `${wishInput.value.length} / 220`;
+      state.wish = wishInput.value;
+      saveState();
+    });
+
+    document.getElementById("save-capsule-btn").addEventListener("click", () => {
+      state.wish = wishInput.value.trim();
+      saveState();
+      playChime(659.25, 0.8, 0.045);
+      savedBadge.textContent = "✦ Cápsula guardada. Se abrirá junto con tu carta de 2027.";
+      setStatus("✦ Tu deseo y planes ya quedaron sellados para medianoche.", true);
+    });
+
+    function refreshReadBadges() {
+      if (state.read2026) {
+        badge2026.textContent = "Carta I · Leída ✓";
+        cta2026.textContent = "Volver a leer ✦";
+      } else {
+        badge2026.textContent = "Carta I · 2026";
+        cta2026.textContent = "Abrir carta ✦";
+      }
+      if (isUnlocked) {
+        badge2027.textContent = "Desbloqueada · 2027";
+        desc2027.textContent = state.broke2027
+          ? "Ya rompiste el sello. Puedes releerla cuando quieras."
+          : "Llegó el segundo 1 del 2027. Ya puedes romper el sello.";
+        cta2027.textContent = state.broke2027 ? "Volver a leer ✦" : "Romper sello y leer ✦";
+      } else {
+        badge2027.textContent = "Sellada · 2027";
+        desc2027.textContent = "Se abrirá justo cuando el reloj marque las 00:00:01 del nuevo año.";
+        cta2027.textContent = "Aún falta un poco";
+      }
+    }
+
+    function renderCapsuleReveal() {
+      const hasPlans = Array.isArray(state.plans) && state.plans.length > 0;
+      const hasWish = Boolean(state.wish && state.wish.trim());
+      if (!hasPlans && !hasWish) {
+        revealCapsule.classList.add("hidden");
+        return;
+      }
+      revealCapsule.classList.remove("hidden");
+      revealIntro.textContent = hasWish && hasPlans
+        ? "Esto fue lo que guardaste antes de medianoche:"
+        : hasPlans
+          ? "Estos son los planes que sellaste para estrenar en 2027:"
+          : "Este fue el deseo que guardaste antes de medianoche:";
+
+      revealTags.innerHTML = "";
+      if (hasPlans) {
+        state.plans.forEach(p => {
+          const span = document.createElement("span");
+          span.className = "reveal-tag";
+          span.textContent = p;
+          revealTags.appendChild(span);
+        });
+        revealTags.classList.remove("hidden");
+      } else {
+        revealTags.classList.add("hidden");
+      }
+
+      if (hasWish) {
+        revealWish.textContent = `“${state.wish.trim()}”`;
+        revealWish.classList.remove("hidden");
+      } else {
+        revealWish.classList.add("hidden");
+      }
+    }
+
+    function setStatus(msg, highlight = false) {
+      statusText.classList.add("fade");
+      setTimeout(() => {
+        statusText.textContent = msg;
+        statusText.classList.remove("fade");
+      }, 160);
+      statusCard.classList.toggle("highlight", highlight);
+    }
+
+    function pad(n) {
+      return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+    }
+
+    // =========================================================================
+    // RELOJ, TRANSICIÓN EN VIVO Y BLOQUEO POR TIEMPO
+    // =========================================================================
+    function getRemainingMs() {
+      if (mode === "forced-unlock") return -1;
+      if (mode === "forced-lock") return Math.max(3600000 * 31 + 14 * 60000, new Date(CONFIG.targetIso).getTime() - Date.now());
+      if (mode === "test-10s") return syntheticTargetMs - Date.now();
+      return new Date(CONFIG.targetIso).getTime() - Date.now();
+    }
+
+    function applyLockState(unlocked, celebrate = false) {
+      isUnlocked = unlocked;
+      document.body.classList.toggle("is-2027", unlocked);
+      card2027.classList.toggle("is-locked", !unlocked);
+      card2027.classList.toggle("is-unlocked", unlocked);
+      lockIcon.classList.toggle("hidden", unlocked);
+      starIcon.classList.toggle("hidden", !unlocked);
+      refreshReadBadges();
+
+      if (unlocked && celebrate) {
+        card2027.classList.remove("breaking");
+        void card2027.offsetWidth;
+        card2027.classList.add("breaking");
+        setTimeout(() => card2027.classList.remove("breaking"), 950);
+        launchSalvo();
+        playChord([392.0, 493.88, 587.33, 783.99, 987.77], 0.1, 2.3, 0.048);
+        setStatus("✦ ¡Llegó el segundo 1 del 2027! Rompe el sello de la segunda carta.", true);
+      }
+    }
+
+    function getLockedHint(ms) {
+      const totalSec = Math.ceil(ms / 1000);
+      if (totalSec > 86400) {
+        const lines = [
+          "Todavía no hagas trampa, amor. Abre primero la Carta I y guarda tu deseo.",
+          "Esa se guarda para el primer segundo del 2027… pero prometo que vale la espera.",
+          "Paciencia: mientras llega medianoche, el reloj sigue corriendo."
+        ];
+        return lines[(hintIndex++) % lines.length];
+      }
+      if (totalSec > 3600) {
+        return `Ya faltan solo unas horas. Termina tu cápsula en la Carta I y vuelve antes de las 12.`;
+      }
+      if (totalSec > 60) {
+        return "Ya casi cambiamos de año. Prepara el abrazo (o el cel listo) para el conteo final.";
+      }
+      return "Aguanta unos segundos… ¡ya viene la transición en vivo!";
+    }
+
+    function tick() {
+      const rem = getRemainingMs();
+
+      if (rem <= 0) {
+        cdDays.textContent = "00";
+        cdHours.textContent = "00";
+        cdMins.textContent = "00";
+        cdSecs.textContent = "00";
+
+        if (mode === "test-10s") {
+          mode = "forced-unlock";
+          bigNum.classList.add("celebrate");
+          bigNum.textContent = "¡Feliz 2027!";
+          overlayCaption.textContent = "Tu segunda carta ya está abierta";
+          launchSalvo();
+          playChord([440.0, 554.37, 659.25, 880.0], 0.1, 2.3, 0.05);
+          setTimeout(() => {
+            overlay.classList.remove("open");
+            bigNum.classList.remove("celebrate");
+            applyLockState(true, true);
+          }, 1500);
+          return;
+        }
+
+        if (!isUnlocked) {
+          const wasRealLive = mode === "real" && rem > -12000;
+          if (wasRealLive && !hasPlayedMidnight) {
+            hasPlayedMidnight = true;
+            bigNum.classList.add("celebrate");
+            bigNum.textContent = "¡Feliz 2027!";
+            overlayCaption.textContent = "Tu segunda carta ya está abierta";
+            overlay.classList.add("open");
+            launchSalvo();
+            playChord([440.0, 554.37, 659.25, 880.0], 0.1, 2.3, 0.05);
+            setTimeout(() => {
+              overlay.classList.remove("open");
+              bigNum.classList.remove("celebrate");
+              applyLockState(true, true);
+            }, 1700);
+          } else {
+            applyLockState(true, false);
+          }
+        }
+        return;
+      }
+
+      const secTotal = Math.floor(rem / 1000);
+      const d = Math.floor(secTotal / 86400);
+      const h = Math.floor((secTotal % 86400) / 3600);
+      const m = Math.floor((secTotal % 3600) / 60);
+      const s = secTotal % 60;
+
+      cdDays.textContent = pad(d);
+      cdHours.textContent = pad(h);
+      cdMins.textContent = pad(m);
+      cdSecs.textContent = pad(s);
+
+      // Final 10-second live overlay
+      const showFinalOverlay = (mode === "test-10s" || mode === "real") && rem <= 10500 && rem > 0;
+      if (showFinalOverlay) {
+        const displayNum = Math.min(10, Math.max(1, Math.ceil(rem / 1000)));
+        overlay.classList.add("open");
+        overlayCaption.textContent = "Cuenta regresiva para tu segunda carta";
+        if (lastBigNum !== displayNum) {
+          lastBigNum = displayNum;
+          bigNum.classList.remove("celebrate");
+          bigNum.textContent = String(displayNum);
+          bigNum.style.animation = "none";
+          void bigNum.offsetWidth;
+          bigNum.style.animation = "";
+          playChime(displayNum <= 3 ? 659.25 : 440.0, 0.35, 0.042);
+        }
+      } else {
+        overlay.classList.remove("open");
+        lastBigNum = null;
+      }
+    }
+
+    // =========================================================================
+    // INTERACCIÓN CON SOBRES Y MODALES
+    // =========================================================================
+    function open2026() {
+      state.read2026 = true;
+      saveState();
+      refreshReadBadges();
+      modal2026.classList.add("open");
+      playChord([392.0, 493.88, 587.33], 0.08, 1.4, 0.036);
+    }
+
+    function open2027() {
+      if (!isUnlocked) {
+        card2027.classList.remove("shake");
+        void card2027.offsetWidth;
+        card2027.classList.add("shake");
+        playChime(293.66, 0.38, 0.035);
+        setStatus(getLockedHint(getRemainingMs()), true);
+        return;
+      }
+
+      const firstBreak = !state.broke2027;
+      if (firstBreak) {
+        state.broke2027 = true;
+        saveState();
+        card2027.classList.remove("breaking");
+        void card2027.offsetWidth;
+        card2027.classList.add("breaking");
+        launchSalvo();
+        playChord([440.0, 554.37, 659.25, 880.0], 0.09, 2.0, 0.046);
+        setTimeout(() => {
+          card2027.classList.remove("breaking");
+          renderCapsuleReveal();
+          modal2027.classList.add("open");
+          refreshReadBadges();
+        }, 460);
+      } else {
+        renderCapsuleReveal();
+        modal2027.classList.add("open");
+        playChord([440.0, 554.37, 659.25], 0.08, 1.5, 0.036);
+      }
+    }
+
+    function attachCard(el, handler) {
+      el.addEventListener("click", handler);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handler();
+        }
+      });
+    }
+
+    attachCard(card2026, open2026);
+    attachCard(card2027, open2027);
+
+    document.getElementById("close-2026").addEventListener("click", () => modal2026.classList.remove("open"));
+    document.getElementById("close-2026-bottom").addEventListener("click", () => modal2026.classList.remove("open"));
+    modal2026.addEventListener("click", (e) => { if (e.target === modal2026) modal2026.classList.remove("open"); });
+
+    document.getElementById("close-2027").addEventListener("click", () => modal2027.classList.remove("open"));
+    document.getElementById("close-2027-bottom").addEventListener("click", () => modal2027.classList.remove("open"));
+    modal2027.addEventListener("click", (e) => { if (e.target === modal2027) modal2027.classList.remove("open"); });
+
+    document.getElementById("firework-btn").addEventListener("click", () => {
+      launchSalvo();
+      playChord([523.25, 659.25, 783.99], 0.09, 1.5, 0.04);
+    });
+
+    // =========================================================================
+    // BARRA DE VISTA PREVIA / PRUEBAS (?preview=2027)
+    // =========================================================================
+    if (showPreviewBar) {
+      document.getElementById("preview-bar").classList.remove("hidden");
+      document.body.classList.add("has-preview-bar");
+
+      document.getElementById("pv-10s").addEventListener("click", () => {
+        modal2026.classList.remove("open");
+        modal2027.classList.remove("open");
+        state.broke2027 = false;
+        saveState();
+        applyLockState(false, false);
+        lastBigNum = null;
+        mode = "test-10s";
+        syntheticTargetMs = Date.now() + 10400;
+        tick();
+      });
+
+      document.getElementById("pv-lock").addEventListener("click", () => {
+        overlay.classList.remove("open");
+        mode = "forced-lock";
+        applyLockState(false, false);
+        setStatus("Vista bloqueada: toca la Carta II para probar los mensajes antes de tiempo.", false);
+        tick();
+      });
+
+      document.getElementById("pv-unlock").addEventListener("click", () => {
+        overlay.classList.remove("open");
+        mode = "forced-unlock";
+        applyLockState(true, true);
+        tick();
+      });
+
+      document.getElementById("pv-reset").addEventListener("click", () => {
+        state = { plans: [], wish: "", read2026: false, broke2027: false };
+        saveState();
+        wishInput.value = "";
+        wishCounter.textContent = "0 / 220";
+        savedBadge.textContent = "";
+        plansChips.querySelectorAll(".plan-chip").forEach(c => c.classList.remove("selected"));
+        overlay.classList.remove("open");
+        mode = "real";
+        hasPlayedMidnight = false;
+        applyLockState(getRemainingMs() <= 0, false);
+        setStatus("Empieza por la Carta I antes de que acabe el año y guarda algo para abrirlo en 2027.", false);
+        tick();
+      });
+    }
+
+    // Boot
+    applyLockState(getRemainingMs() <= 0, false);
+    tick();
+    setInterval(tick, 200);
+  </script>
+</body>
+</html>
